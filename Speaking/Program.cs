@@ -1,4 +1,4 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Speaking.Data;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,7 +8,14 @@ builder.Services.AddDbContext<LuyeDocDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"))
 );
 builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAll", policy =>
+        policy.AllowAnyOrigin()    // ✅ Cho phép tất cả domain
+              .AllowAnyMethod()    // ✅ Cho phép tất cả HTTP method (GET, POST, PUT, DELETE, PATCH, v.v.)
+              .AllowAnyHeader());  // ✅ Cho phép tất cả header (Authorization, Content-Type, v.v.)
+});
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -22,7 +29,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
+app.UseCors("AllowAll");
 app.UseAuthorization();
 
 app.MapControllers();
