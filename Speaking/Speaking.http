@@ -1,0 +1,6 @@
+@Speaking_HostAddress = http://localhost:5173
+
+GET {{Speaking_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,28 @@
+[
+  {
+    "ContainingType": "ConversationController",
+    "Method": "GetSentencesByTopic",
+    "RelativePath": "api/Conversation/topic/{topicId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "topicId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ConversationController",
+    "Method": "GetTopics",
+    "RelativePath": "api/Conversation/topics",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  }
+]
